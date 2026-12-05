@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医用工学アトラス（Biomedical Engineering Atlas）— 生体電気・計測・画像・人工臓器・安全工学を動くシミュレーターで学ぶ</title>
+  <meta
+    name="description"
+    content="医用工学（臨床工学・ME技術）を体系的に学べる無料Webサイト。生体電気と活動電位・ECGフィルタリング・パルスオキシメータ・CT/MRI画像原理・人工呼吸器肺力学・医用安全工学（マクロ/ミクロショック）・バイオマテリアルと循環力学を、7つの動くシミュレーター・16問の確認クイズ・42語の用語辞書で直感的に解説。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="医用工学アトラス（Biomedical Engineering Atlas）" />
+  <meta property="og:description" content="生体電気・生体計測・CT/MRI・人工呼吸器・血液透析・電撃安全・循環力学を動くシミュレーターと図解・クイズで直感的に学ぶ医用工学学習サイト。" />
+  <meta property="og:url" content="https://pg-darksan.github.io/biomedical-engineering/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       SITE HEADER
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">医用工学アトラス</span>
+          <span class="brand-sub">Biomedical Engineering Atlas</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="章ナビゲーション">
+        <a href="#bioelectricity">生体電気</a>
+        <a href="#biosignals">生体信号</a>
+        <a href="#sensors">センサ</a>
+        <a href="#imaging">医用画像</a>
+        <a href="#therapy">治療・人工臓器</a>
+        <a href="#safety">安全工学</a>
+        <a href="#biomaterials">材料・流体</a>
+        <a href="#practice">クイズ＆辞書</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-visitor-chip" id="header-visitor-chip" title="サイト累計来客数">
+          <span class="vc-live-dot" id="header-vc-dot" aria-hidden="true"></span>
+          <span class="vc-label">累計来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内検索を開く">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>検索</span>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開閉">
+          メニュー
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" aria-label="モバイル章メニュー">
+      <div class="mobile-nav-grid">
+        <a href="#bioelectricity">01 生体電気と基礎</a>
+        <a href="#biosignals">02 生体信号と処理</a>
+        <a href="#sensors">03 生体センサ</a>
+        <a href="#imaging">04 医用画像工学</a>
+        <a href="#therapy">05 治療・人工臓器</a>
+        <a href="#safety">06 医用安全工学</a>
+        <a href="#biomaterials">07 材料と循環力学</a>
+        <a href="#practice">08 演習＆用語辞書</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">BIOMEDICAL &amp; CLINICAL ENGINEERING · INTERACTIVE TEXTBOOK</p>
+          <h1>生命を測り、視て、支える。<br />医用工学アトラス</h1>
+          <p class="hero-lead">
+            医用工学（Biomedical Engineering）は、電気電子・機械・物理・情報・材料の工学技術を医学と融合し、診断・治療・生命維持を実現する学問です。活動電位から心電図フィルタリング、SpO₂光学計測、CT/MRI画像再構成、人工呼吸器、電撃安全規格（JIS T 0601-1）、循環流体力学までを、<strong>動く物理シミュレーター</strong>と体系的解説で直感的にマスターできます。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#bioelectricity">第1章から体系的に学ぶ →</a>
+            <a class="btn btn-secondary" href="#imaging">CT/MRI・呼吸器シミュレーターへ</a>
+          </div>
+
+          <div class="hero-stats" aria-label="コンテンツ構成">
+            <div class="hero-stat">
+              <span class="hero-stat-num">7分野</span>
+              <span class="hero-stat-label">ME・臨床工学を網羅</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">7実験室</span>
+              <span class="hero-stat-label">リアルタイム物理計算</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">16問</span>
+              <span class="hero-stat-label">ME検定レベル解説付き</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">42語</span>
+              <span class="hero-stat-label">検索対応用語辞書</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Multi-Parameter Patient Monitor Preview -->
+        <aside class="monitor-frame" aria-label="ライブ生体情報モニター・プレビュー">
+          <div class="monitor-topbar">
+            <div class="monitor-title-wrap">
+              <span class="monitor-title">MULTI-PARAMETER PATIENT MONITOR</span>
+              <span class="monitor-sub">ECG（第II誘導）・観血動脈圧（ABP）・光電脈波（SpO₂）同期波形</span>
+            </div>
+          </div>
+
+          <div class="monitor-readouts">
+            <div class="vital-tile">
+              <div class="vital-label"><span>HR</span><span>bpm</span></div>
+              <div class="vital-num vital-ecg" id="hero-hr-val">72</div>
+            </div>
+            <div class="vital-tile">
+              <div class="vital-label"><span>ABP</span><span>mmHg</span></div>
+              <div class="vital-num vital-abp" id="hero-abp-val">118/74</div>
+            </div>
+            <div class="vital-tile">
+              <div class="vital-label"><span>SpO₂</span><span>%</span></div>
+              <div class="vital-num vital-spo2" id="hero-spo2-val">99%</div>
+            </div>
+          </div>
+
+          <div class="canvas-shell hero-canvas-shell">
+            <canvas id="hero-monitor-canvas" aria-label="心電図・動脈圧・脈波のリアルタイム波形"></canvas>
+          </div>
+
+          <div class="monitor-presets" role="group" aria-label="生理状態プリセット">
+            <button type="button" class="preset-btn is-active" data-hero-preset="rest">安静時 (72 bpm)</button>
+            <button type="button" class="preset-btn" data-hero-preset="exercise">運動時 (128 bpm)</button>
+            <button type="button" class="preset-btn" data-hero-preset="brady">洞性徐脈 (48 bpm)</button>
+            <button type="button" class="preset-btn" data-hero-preset="htn">高血圧傾向</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STUDY ROADMAP & PROGRESS
+         ==================================================================== -->
+    <section class="roadmap-band" aria-label="医用工学の学習ロードマップ">
+      <div class="container">
+        <div class="roadmap-head">
+          <div>
+            <h2>学習ロードマップ（全8セクション）</h2>
+            <p>基礎生理・電気計測から医用画像・生命維持管理装置・電気安全・生体材料まで段階的に学べます。</p>
+          </div>
+          <div class="progress-pill">
+            <span id="progress-text">0 / 8 章完了 (0%)</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="roadmap-grid" id="roadmap-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 01: 医用工学の基礎と生体電気現象
+         ==================================================================== -->
+    <section class="chapter" id="bioelectricity">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <p class="chapter-kicker">CHAPTER 01 · FOUNDATIONS &amp; BIOELECTRICITY</p>
+            <h2>医用工学の全体像と生体電気現象</h2>
+            <p class="chapter-summary">
+              医用工学（ME：Medical Engineering）は、生体内の電気・力学・光学現象を定量化し、安全な医療機器として臨床へ届ける領域です。はじめに医療機器のリスク分類と、すべての生体信号の源となる細胞膜電位の物理を学びます。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-complete-chapter="bioelectricity" aria-pressed="false">○ 学習完了にする</button>
+        </div>
+
+        <div class="concept-grid">
+          <article class="card">
+            <span class="card-tag">BIOELECTRICITY</span>
+            <h3>静止膜電位とネルンストの式</h3>
+            <p>
+              神経細胞や心筋細胞の膜内外には、Na⁺/K⁺-ATPase ポンプ（3個の Na⁺ を汲み出し 2個の K⁺ を取り込む能動輸送）により急峻なイオン濃度勾配が形成されています。静止状態では細胞膜の K⁺ 透過性が圧倒的に高く、細胞内が <strong>−70 〜 −90 mV</strong> に保たれます。
+            </p>
+            <div class="formula-box">
+              E_ion = (RT / zF) ln([C]_out / [C]_in) ≈ (61.5 / z) log₁₀([C]_out / [C]_in) [mV at 37°C]
+              <span class="formula-caption">ネルンストの式：細胞内 [K⁺] ≈ 140 mM、細胞外 [K⁺] ≈ 4 mM のとき E_K ≈ −95 mV</span>
+            </div>
+            <p>
+              複数イオンの透過性比（P_K : P_Na : P_Cl）を同時に考慮したものが <strong>Goldman-Hodgkin-Katz（GHK）の式</strong> です。血中カリウム濃度が上昇（高カリウム血症）すると E_K が浅くなり、心筋の興奮異常や心停止を招きます。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-crimson">ACTION POTENTIAL</span>
+            <h3>活動電位・全か無かの法則・不応期</h3>
+            <p>
+              刺激により膜電位が<strong>閾値（約 −55 mV）</strong>に達すると、電位依存性 Na⁺ チャネルが正帰還的に一斉開口し、Na⁺ が細胞内へ急流入して <strong>+30 mV 付近までオーバーシュート（脱分極）</strong>します。直後に Na⁺ チャネルが不活性化し、遅延整流 K⁺ チャネルが開いて再分極します。
+            </p>
+            <ul class="bullet-list">
+              <li><strong>全か無かの法則：</strong>閾値を超えれば刺激強度によらず一定振幅の活動電位が発生。</li>
+              <li><strong>絶対不応期：</strong>Na⁺ チャネル不活性化中はどんな強刺激でも再発火せず、興奮の一方向伝導を保証。</li>
+              <li><strong>跳躍伝導：</strong>有髄神経ではミエリン鞘による絶縁とランビエ絞輪の再生により最大 100 m/s 以上で高速伝導。</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">医薬品医療機器等法（薬機法）における医療機器の4クラス分類</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>クラス</th>
+                <th>法的区分</th>
+                <th>リスク水準</th>
+                <th>規制手続</th>
+                <th>代表機器</th>
+              </tr>
+            </thead>
+            <tbody id="device-class-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Lab 1: Action Potential Simulator -->
+        <div class="lab-panel" id="lab-ap">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="lab-eyebrow">INTERACTIVE LAB 01 · HODGKIN-HUXLEY MODEL</span>
+              <h3 class="lab-title">活動電位＆膜イオンコンダクタンス・シミュレーター</h3>
+            </div>
+          </div>
+          <div class="lab-body">
+            <div class="lab-stage">
+              <div class="lab-canvas-wrap">
+                <canvas id="ap-canvas" aria-label="活動電位およびナトリウム・カリウムコンダクタンス曲線"></canvas>
+              </div>
+              <div class="lab-metrics">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">静止膜電位 Er</span>
+                  <span class="lab-metric-val is-info" id="ap-metric-rest">-70.0 mV</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">ピーク膜電位</span>
+                  <span class="lab-metric-val" id="ap-metric-peak">+32.0 mV</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">興奮状態</span>
+                  <span class="lab-metric-val is-ok" id="ap-metric-state">活動電位 発火</span>
+                </div>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="ap-stim">刺激電流の強さ I_stim</label>
+                  <span class="control-value" id="ap-stim-val">15.0 μA/cm²</span>
+                </div>
+                <input type="range" id="ap-stim" min="0" max="35" step="0.5" value="15" />
+                <span class="control-hint">約 8〜10 μA/cm² 付近（2 ms パルス閾値）を境に「閾値下応答」から「全か無かの発火」へ急変します。</span>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="ap-ko">細胞外 K⁺ 濃度 [K⁺]o</label>
+                  <span class="control-value" id="ap-ko-val">4.0 mM</span>
+                </div>
+                <input type="range" id="ap-ko" min="2.5" max="10.0" step="0.1" value="4.0" />
+                <span class="control-hint">正常血清カリウムは 3.5〜5.0 mM。上昇させると静止膜電位が脱分極方向へ移動します。</span>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="ap-block">Na⁺チャネル遮断率（局所麻酔）</label>
+                  <span class="control-value" id="ap-block-val">0 %</span>
+                </div>
+                <input type="range" id="ap-block" min="0" max="100" step="5" value="0" />
+                <span class="control-hint">リドカインやテトロドトキシン（TTX）による Na⁺ 流入阻害と伝導ブロックを再現。</span>
+              </div>
+
+              <div class="lab-insight" id="ap-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 02: 生体信号計測とフィルタリング
+         ==================================================================== -->
+    <section class="chapter alt-band" id="biosignals">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <p class="chapter-kicker">CHAPTER 02 · BIOSIGNALS &amp; SIGNAL PROCESSING</p>
+            <h2>生体信号計測とフィルタリング</h2>
+            <p class="chapter-summary">
+              心電図（〜1 mV）や脳波（10〜100 μV）は極めて微小かつ低周波であり、商用交流（50/60 Hz）や体動ドリフト、筋電図雑音に容易に埋もれます。生体アンプ・CMRR・各種フィルタ・デジタル標本化の原理を押さえましょう。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-complete-chapter="biosignals" aria-pressed="false">○ 学習完了にする</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>生体信号</th>
+                <th>発生源</th>
+                <th>代表振幅</th>
+                <th>主周波数帯域</th>
+                <th>センサ・誘導</th>
+                <th>主な臨床応用</th>
+              </tr>
+            </thead>
+            <tbody id="biosignals-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="concept-grid three-col">
+          <article class="card">
+            <span class="card-tag">AMPLIFIER</span>
+            <h3>計装増幅器と CMRR</h3>
+            <p>
+              人体全体に同じ位相で乗る交流ハム雑音（同相信号）を打ち消し、電極間の微小電位差（差動信号）だけを増幅するのが差動・計装増幅器です。電極皮膚インピーダンスによる信号減衰を防ぐため<strong>高い入力インピーダンス（10 MΩ以上）</strong>と<strong>高い CMRR（80〜120 dB以上）</strong>が必須です。
+            </p>
+            <div class="formula-box">
+              CMRR = 20 log₁₀(A_d / A_c) [dB]
+              <span class="formula-caption">A_d: 差動利得、A_c: 同相利得（例：1000 / 0.01 → 100 dB）</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-cobalt">FILTERING</span>
+            <h3>帯域制限と3大フィルタ</h3>
+            <p>
+              診断用心電計（0.05〜150 Hz）と監視用モニター（0.5〜40 Hz）では目的により通過帯域を使い分けます。
+            </p>
+            <ul class="bullet-list">
+              <li><strong>ハイパスフィルタ（HPF）：</strong>呼吸や電極分極による基線動揺（ドリフト）を除去。ただし 0.5 Hz 以上にすると ST 変化が歪む点に注意。</li>
+              <li><strong>ローパスフィルタ（LPF）：</strong>骨格筋の震え（筋電図雑音・高周波）を除去。</li>
+              <li><strong>ノッチフィルタ：</strong>50 Hz（東日本）または 60 Hz（西日本）の商用交流ハムのみをピンポイント遮断。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-amber">DIGITALIZATION</span>
+            <h3>A/D変換と標本化定理</h3>
+            <p>
+              アナログ生体波形をコンピュータ解析する際は、まず折り返し雑音（エイリアシング）を防ぐアンチエイリアシング LPF を通し、最高周波数 f_max の 2 倍を超える周波数で標本化します。
+            </p>
+            <div class="formula-box">
+              f_s &gt; 2 f_max （ナイキスト条件）
+              <span class="formula-caption">例：ECG (f_max = 150 Hz) → f_s ≥ 500 Hz, 12〜16 bit 量子化</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Lab 2: ECG Filtering Simulator -->
+        <div class="lab-panel" id="lab-ecg">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="lab-eyebrow">INTERACTIVE LAB 02 · BIOSIGNAL FRONTEND</span>
+              <h3 class="lab-title">リアルタイム心電図（ECG）＆ 雑音フィルタリング実験室</h3>
+            </div>
+          </div>
+          <div class="lab-body">
+            <div class="lab-stage">
+              <div class="lab-canvas-wrap tall">
+                <canvas id="ecg-filter-canvas" aria-label="心電図波形と周波数帯域パワー表示"></canvas>
+              </div>
+              <div class="lab-metrics">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">心拍数 HR</span>
+                  <span class="lab-metric-val is-ok" id="ecg-metric-hr">72 bpm</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">R-R 間隔</span>
+                  <span class="lab-metric-val is-info" id="ecg-metric-rr">833 ms</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">出力 SNR</span>
+                  <span class="lab-metric-val is-ok" id="ecg-metric-snr">24.0 dB</span>
+                </div>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control-group">
+                <span class="control-label-row">調律・不整脈プリセット</span>
+                <div class="chip-row">
+                  <button type="button" class="chip-btn is-active" data-ecg-rhythm="nsr">正常洞調律</button>
+                  <button type="button" class="chip-btn" data-ecg-rhythm="tachy">洞性頻脈</button>
+                  <button type="button" class="chip-btn" data-ecg-rhythm="af">心房細動 (AF)</button>
+                  <button type="button" class="chip-btn" data-ecg-rhythm="pvc">期外収縮 (PVC)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label-row">混入させるノイズ源</span>
+                <div class="toggle-list">
+                  <label class="toggle-item">
+                    <span>商用交流ハム（50 Hz）</span>
+                    <input type="checkbox" id="noise-hum" checked />
+                  </label>
+                  <label class="toggle-item">
+                    <span>呼吸性基線動揺（0.25 Hz）</span>
+                    <input type="checkbox" id="noise-drift" checked />
+                  </label>
+                  <label class="toggle-item">
+                    <span>筋電図ノイズ（EMG &gt; 40 Hz）</span>
+                    <input type="checkbox" id="noise-emg" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label-row">アナログ／デジタル・フィルタ</span>
+                <div class="toggle-list">
+                  <label class="toggle-item">
+                    <span>ノッチフィルタ（50 Hz 阻止）</span>
+                    <input type="checkbox" id="filter-notch" checked />
+                  </label>
+                  <label class="toggle-item">
+                    <span>ハイパスフィルタ（HPF 0.5 Hz）</span>
+                    <input type="checkbox" id="filter-hpf" checked />
+                  </label>
+                  <label class="toggle-item">
+                    <span>ローパスフィルタ（LPF 35 Hz）</span>
+                    <input type="checkbox" id="filter-lpf" checked />
+                  </label>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="ecg-cmrr">差動アンプ CMRR</label>
+                  <span class="control-value" id="ecg-cmrr-val">90 dB</span>
+                </div>
+                <input type="range" id="ecg-cmrr" min="40" max="120" step="2" value="90" />
+              </div>
+
+              <div class="lab-insight" id="ecg-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 03: 生体計測センサとトランスデューサ
+         ==================================================================== -->
+    <section class="chapter" id="sensors">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <p class="chapter-kicker">CHAPTER 03 · BIOMEDICAL SENSORS &amp; TRANSDUCERS</p>
+            <h2>生体計測センサとトランスデューサ</h2>
+            <p class="chapter-summary">
+              光・圧力・温度・流量・ガス濃度といった生体の物理化学量を電気信号へ変換するトランスデューサは、ベッドサイド監視と手術管理の目となる存在です。パルスオキシメータ（SpO₂）や観血血圧計の測定原理を深掘りします。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-complete-chapter="sensors" aria-pressed="false">○ 学習完了にする</button>
+        </div>
+
+        <div class="concept-grid three-col">
+          <article class="card">
+            <span class="card-tag tag-crimson">OPTICAL · SpO₂</span>
+            <h3>パルスオキシメータの光学原理</h3>
+            <p>
+              酸化ヘモグロビン（HbO₂）と還元ヘモグロビン（Hb）は、<strong>660 nm（赤色光）</strong>と<strong>940 nm（近赤外光）</strong>で吸光係数が大きく逆転します（805 nm付近が等吸収点）。指先を透過した光のうち、静脈や組織による定常成分（DC）から動脈拍動成分（AC）を分離することで動脈血だけの酸素飽和度を非侵襲測定します。
+            </p>
+            <div class="formula-box">
+              A = ε c l （ランベルト・ベールの法則）<br />
+              R = (AC_660 / DC_660) / (AC_940 / DC_940)
+              <span class="formula-caption">経験的校正曲線（SpO₂ ≈ 110 − 25R）により SpO₂ を算出。一酸化炭素（COHb）やメトヘモグロビンでは誤差が生じる点に注意。</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">PRESSURE · BP</span>
+            <h3>非観血血圧（NIBP）と観血動脈圧（IBP）</h3>
+            <p>
+              日常診療の自動血圧計はカフ減圧時の脈動振幅（オシレーション）の最大点を平均血圧（MAP）として解析する<strong>オシロメトリック法</strong>が主流です。
+            </p>
+            <p>
+              一方、ICUや手術室では橈骨動脈カテーテルを生理食塩液ライン経由で<strong>半導体ひずみゲージ（ホイートストンブリッジ）</strong>へ接続する観血的動脈圧計測を行います。高さ 10 cm のずれで約 7.4 mmHg の静水圧誤差が出るため、<strong>右心房レベル（中腋窩線と第4肋間の交点）</strong>でのゼロ点校正と気泡除去（適正ダンピング確保）が不可欠です。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-cobalt">TEMP / FLOW / GAS</span>
+            <h3>体温・呼吸流量・呼気 CO₂ センサ</h3>
+            <ul class="bullet-list">
+              <li><strong>NTC サーミスタ：</strong>温度上昇で抵抗値が指数関数的に減少。応答性が高く深部体温プローブ（食道・膀胱・直腸）に多用。</li>
+              <li><strong>差圧式・熱線式流量計：</strong>人工呼吸器の吸気／呼気フローを高速計測し、時間積分して一回換気量 V_T を算出。</li>
+              <li><strong>カプノメータ（EtCO₂）：</strong>CO₂ 分子固有の赤外線吸収帯（<strong>波長 4.26 μm</strong>）を利用して呼気終末 CO₂ 分圧を連続監視。気管挿管確認と換気評価の要。</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Lab 3: Pulse Oximeter Simulator -->
+        <div class="lab-panel" id="lab-spo2">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="lab-eyebrow">INTERACTIVE LAB 03 · BEER-LAMBERT OPTICS</span>
+              <h3 class="lab-title">パルスオキシメータ（SpO₂）吸光スペクトル＆2波長脈波シミュレーター</h3>
+            </div>
+          </div>
+          <div class="lab-body">
+            <div class="lab-stage">
+              <div class="lab-canvas-wrap">
+                <canvas id="spo2-canvas" aria-label="ヘモグロビン吸光スペクトルと赤色・近赤外脈波"></canvas>
+              </div>
+              <div class="lab-metrics">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">モジュレーション比 R</span>
+                  <span class="lab-metric-val is-info" id="spo2-metric-r">0.48</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">660nm AC/DC</span>
+                  <span class="lab-metric-val" id="spo2-metric-red">1.44 %</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">940nm AC/DC</span>
+                  <span class="lab-metric-val" id="spo2-metric-ir">3.00 %</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">臨床評価</span>
+                  <span class="lab-metric-val is-ok" id="spo2-metric-status">正常酸素化</span>
+                </div>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="spo2-level">動脈血酸素飽和度 SpO₂</label>
+                  <span class="control-value" id="spo2-level-val">98 %</span>
+                </div>
+                <input type="range" id="spo2-level" min="70" max="100" step="1" value="98" />
+                <span class="control-hint">SpO₂ が下がると 660 nm 側の吸光度が増大し、赤色光脈波の相対振幅（R値）が上昇します。</span>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="spo2-pi">灌流指標 PI（末梢血流の強さ）</label>
+                  <span class="control-value" id="spo2-pi-val">3.0 %</span>
+                </div>
+                <input type="range" id="spo2-pi" min="0.5" max="7.5" step="0.1" value="3.0" />
+                <span class="control-hint">末梢循環不全や低体温では PI が低下し、AC 成分が小さくなって測定誤差が増えます。</span>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="spo2-pr">脈拍数 PR</label>
+                  <span class="control-value" id="spo2-pr-val">75 bpm</span>
+                </div>
+                <input type="range" id="spo2-pr" min="45" max="140" step="1" value="75" />
+              </div>
+
+              <div class="lab-insight" id="spo2-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (PR)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="68"
+              height="68"
+              alt="HisatorNotebook 公式アイコン"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">医用工学の講義ノート・PDF資料・国家試験対策・動画学習を、1つのアプリに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・ノート・PDF直接ペン書き込み・Office / Markdown 編集・広告なしの集中動画プレイヤー・3大AI（ChatGPT / Gemini / Claude）＆3大 AI CLI 連携・317資格試験対策を1つに統合したオールインワン・ワークスペース。臨床工学技士国家試験や第1種・第2種ME技術実力検定の体系的な知識整理に最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ ミニマップ</li>
+              <li>PDF ペン書込 / Office / Markdown</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI ＆ 317資格試験対策</li>
+              <li>2分割・4画面分割ワークスペース</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 04: 医用画像診断工学（CT・MRI・超音波・核医学）
+         ==================================================================== -->
+    <section class="chapter alt-band" id="imaging">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <p class="chapter-kicker">CHAPTER 04 · MEDICAL IMAGING ENGINEERING</p>
+            <h2>医用画像診断工学（CT・MRI・超音波・核医学）</h2>
+            <p class="chapter-summary">
+              人体を切らずに内部構造と代謝機能を可視化する医用画像モダリティは、現代医療の中核です。X線減弱とCT値、磁気共鳴とT1/T2緩和、超音波の音響インピーダンス反射とドプラ効果の数理的仕組みを比較整理します。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-complete-chapter="imaging" aria-pressed="false">○ 学習完了にする</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>モダリティ</th>
+                <th>物理原理</th>
+                <th>放射線被ばく</th>
+                <th>得意領域・強み</th>
+                <th>制約・安全上の注意点</th>
+              </tr>
+            </thead>
+            <tbody id="imaging-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="concept-grid three-col">
+          <article class="card">
+            <span class="card-tag">X-RAY CT</span>
+            <h3>CT値（HU）とウィンドウ処理</h3>
+            <p>
+              多方向からのX線透過投影データにフィルター補正逆投影（FBP）や逐次近似再構成（IR）を施し、各ボクセルの線減弱係数 μ を水基準で規格化します。
+            </p>
+            <div class="formula-box">
+              HU = 1000 × (μ − μ_water) / μ_water
+              <span class="formula-caption">空気 −1000 / 肺野 −700 / 脂肪 −100 / 水 0 / 軟部 +45 / 骨 +1000</span>
+            </div>
+            <p>
+              人間の目が識別できる輝度階調には限りがあるため、観察目的に応じて<strong>ウィンドウレベル（WL）</strong>と<strong>ウィンドウ幅（WW）</strong>を切り替えます。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-cobalt">MRI</span>
+            <h3>ラーモア歳差と T1 / T2 コントラスト</h3>
+            <p>
+              強静磁場 B₀ 内のプロトン（¹H）はラーモア周波数 ω₀ = γ B₀（1.5T で約 63.9 MHz）で共鳴します。RFパルス後の回復・減衰時定数（T1・T2）は組織ごとに異なり、TR と TE の組合せで自在にコントラストを強調できます。
+            </p>
+            <div class="formula-box">
+              S ∝ ρ (1 − e^(−TR/T1)) · e^(−TE/T2)
+              <span class="formula-caption">短TR・短TE → T1WI ／ 長TR・長TE → T2WI ／ 長TR・短TE → PDWI</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-amber">ULTRASOUND</span>
+            <h3>音響インピーダンスとドプラ法</h3>
+            <p>
+              生体内の音速 c は軟部組織で約 <strong>1,540 m/s</strong>。パルスエコー送信から反射波受信までの時間 t から距離 d = ct / 2 を決定します。界面反射率 R は音響インピーダンス Z = ρc の差で決まります。
+            </p>
+            <div class="formula-box">
+              R = ((Z₂ − Z₁) / (Z₂ + Z₁))²<br />
+              Δf = (2 f₀ v cosθ) / c （ドプラ偏移）
+              <span class="formula-caption">空気と皮膚の Z 差は極大（反射率 99.9%）のため音響ゼリーで空気層を排除します。</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Lab 4: Dual CT Window & MRI Contrast Workstation -->
+        <div class="lab-panel" id="lab-imaging">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="lab-eyebrow">INTERACTIVE LAB 04 · MEDICAL IMAGING WORKSTATION</span>
+              <h3 class="lab-title">X線CT ウィンドウ処理 ＆ MRI T1/T2 信号コントラスト実験室</h3>
+            </div>
+            <div class="lab-tabs" role="tablist" aria-label="モダリティ切替">
+              <button type="button" class="lab-tab is-active" data-img-tab="ct" role="tab">X線CT（WL/WW）</button>
+              <button type="button" class="lab-tab" data-img-tab="mri" role="tab">MRI（TR/TE緩和）</button>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-stage">
+              <div class="lab-canvas-wrap tall">
+                <canvas id="imaging-canvas" aria-label="CT胸部ファントムまたはMRI脳ファントムと特性曲線"></canvas>
+              </div>
+              <div class="lab-metrics">
+                <div class="lab-metric">
+                  <span class="lab-metric-label" id="img-m1-label">表示レンジ (HU)</span>
+                  <span class="lab-metric-val is-info" id="img-m1-val">-1350 〜 +150</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label" id="img-m2-label">プローブ位置 HU</span>
+                  <span class="lab-metric-val is-ok" id="img-m2-val">-740 HU</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label" id="img-m3-label">組織推定</span>
+                  <span class="lab-metric-val" id="img-m3-val">肺野</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <!-- CT Controls -->
+              <div id="img-controls-ct" class="control-stack">
+                <div class="control-group">
+                  <span class="control-label-row">臨床ウィンドウプリセット</span>
+                  <div class="chip-row">
+                    <button type="button" class="chip-btn is-active" data-ct-preset="lung">肺野条件</button>
+                    <button type="button" class="chip-btn" data-ct-preset="mediastinum">縦隔条件</button>
+                    <button type="button" class="chip-btn" data-ct-preset="bone">骨条件</button>
+                    <button type="button" class="chip-btn" data-ct-preset="soft">軟部強調</button>
+                  </div>
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="ct-wl">ウィンドウレベル（WL：中心）</label>
+                    <span class="control-value" id="ct-wl-val">-600 HU</span>
+                  </div>
+                  <input type="range" id="ct-wl" min="-800" max="600" step="10" value="-600" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="ct-ww">ウィンドウ幅（WW：コントラスト）</label>
+                    <span class="control-value" id="ct-ww-val">1500 HU</span>
+                  </div>
+                  <input type="range" id="ct-ww" min="80" max="2000" step="20" value="1500" />
+                  <span class="control-hint">WW を狭くすると軟部組織のわずかな密度差が強調され、広くすると骨〜肺まで広い範囲を一望できます。</span>
+                </div>
+              </div>
+
+              <!-- MRI Controls -->
+              <div id="img-controls-mri" class="control-stack" hidden>
+                <div class="control-group">
+                  <span class="control-label-row">スピンエコー撮像プリセット</span>
+                  <div class="chip-row">
+                    <button type="button" class="chip-btn is-active" data-mri-preset="t1">T1強調 (T1WI)</button>
+                    <button type="button" class="chip-btn" data-mri-preset="t2">T2強調 (T2WI)</button>
+                    <button type="button" class="chip-btn" data-mri-preset="pd">プロトン密度 (PDWI)</button>
+                  </div>
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="mri-tr">繰り返し時間 TR</label>
+                    <span class="control-value" id="mri-tr-val">500 ms</span>
+                  </div>
+                  <input type="range" id="mri-tr" min="300" max="4500" step="50" value="500" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="mri-te">エコー時間 TE</label>
+                    <span class="control-value" id="mri-te-val">15 ms</span>
+                  </div>
+                  <input type="range" id="mri-te" min="10" max="150" step="5" value="15" />
+                  <span class="control-hint">左大脳半球（画像右側・放射線学的表示）の浮腫性病変と脳室 CSF の明るさが TR/TE に応じて逆転する様子を観察してください。</span>
+                </div>
+              </div>
+
+              <div class="lab-insight" id="img-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 05: 治療機器・人工臓器・生命維持管理装置
+         ==================================================================== -->
+    <section class="chapter" id="therapy">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <p class="chapter-kicker">CHAPTER 05 · THERAPEUTIC DEVICES &amp; ARTIFICIAL ORGANS</p>
+            <h2>治療機器・人工臓器・生命維持管理装置</h2>
+            <p class="chapter-summary">
+              呼吸・循環・代謝の不全を工学的に代行・治療する装置群は、臨床工学技士が専門的に操作・保守を担う生命維持管理装置の中核です。肺力学モデル、血液浄化の物質移動、高周波手術・除細動の電気工学を学びます。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-complete-chapter="therapy" aria-pressed="false">○ 学習完了にする</button>
+        </div>
+
+        <div class="concept-grid">
+          <article class="card">
+            <span class="card-tag">VENTILATION</span>
+            <h3>人工呼吸器と肺の運動方程式</h3>
+            <p>
+              陽圧人工呼吸では、肺胞の弾性（<strong>コンプライアンス C</strong>）と気管支の摩擦（<strong>気道抵抗 R</strong>）に打ち勝ってガスを送り込みます。
+            </p>
+            <div class="formula-box">
+              P_aw(t) = V(t) / C + R · V̇(t) + PEEP
+              <span class="formula-caption">弾性圧成分（V/C = P_plat − PEEP）＋ 抵抗圧成分（R·V̇ = PIP − P_plat）＋ 呼気終末陽圧（PEEP）</span>
+            </div>
+            <p>
+              呼気の時定数は <strong>τ = R × C</strong> で決まり、呼気時間 Te が 3τ 未満になると肺内に空気が閉じ込められる <strong>Auto-PEEP（内因性PEEP）</strong> が生じます。ARDS 等ではプラトー圧 30 cmH₂O 以下・低一回換気量（6 mL/kg）の肺保護換気が重要です。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-cobalt">BLOOD PURIFICATION</span>
+            <h3>血液透析（HD / HDF）と人工心肺（ECMO）</h3>
+            <ul class="bullet-list">
+              <li><strong>血液透析（HD）：</strong>中空糸半透膜を挟んで血液と透析液を対向流させ、小分子（尿素・K⁺）を<strong>拡散（Diffusion）</strong>で、余剰水分を膜間圧力差（TMP）による<strong>限外濾過（Ultrafiltration）</strong>で除去。クリアランス K = Q_B (C_Bi − C_Bo) / C_Bi。</li>
+              <li><strong>血液濾過透析（HDF）：</strong>拡散に加えて大量の濾過と補充液を行うことで、β₂-ミクログロブリンなど中分子領域の除去効率を向上。</li>
+              <li><strong>人工心肺・ECMO：</strong>遠心ポンプまたはローラーポンプとポリメチルペンテン中空糸等の膜型人工肺により酸素化・二酸化炭素除去および循環補助を実施。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-crimson">ELECTROSURGERY</span>
+            <h3>電気メス（高周波手術装置）</h3>
+            <p>
+              <strong>300 kHz〜数 MHz</strong> の高周波電流を用いることで神経・心筋の電撃刺激（ファラデー効果）を避け、微小断面のメス先に電流密度を集中させてジュール熱（P = I² R）で切開・凝固します。
+            </p>
+            <ul class="bullet-list">
+              <li><strong>切開モード：</strong>連続正弦波（クレストファクター ≈ 1.4）で瞬間気化切開。</li>
+              <li><strong>凝固モード：</strong>間欠減衰波（高クレストファクター 3〜8）で緩徐に蛋白変性・止血。</li>
+              <li><strong>対極板の安全管理：</strong>大面積の対極板で電流密度を下げ熱傷を防止。剥がれ検知（REM/CQM）が重要。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-amber">CARDIAC RHYTHM</span>
+            <h3>除細動器（AED / DC）とペースメーカ</h3>
+            <p>
+              心室細動（VF）に対しコンデンサ蓄積エネルギー <strong>E = ½ C V²</strong>（二相性 120〜200 J）を短時間通電して全心筋を一斉に脱分極・リセットします。二相性波形は単相性より低エネルギーで高い除細動効果と心筋障害低減を実現します。
+            </p>
+            <p>
+              植込み型ペースメーカは NBG 国際コード（例：<strong>DDD</strong>＝心房心室ペーシング・心房心室センシング・抑制/同期応答）で動作様式を規定し、リード線破損や電磁干渉（EMI）への配慮が欠かせません。
+            </p>
+          </article>
+        </div>
+
+        <!-- Lab 5: Mechanical Ventilator Simulator -->
+        <div class="lab-panel" id="lab-vent">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="lab-eyebrow">INTERACTIVE LAB 05 · RESPIRATORY MECHANICS</span>
+              <h3 class="lab-title">人工呼吸器（VCV / PCV）圧・流量・換気量 3連波形シミュレーター</h3>
+            </div>
+            <div class="lab-tabs" role="tablist" aria-label="換気モード切替">
+              <button type="button" class="lab-tab is-active" data-vent-mode="vcv" role="tab">VCV（従量式）</button>
+              <button type="button" class="lab-tab" data-vent-mode="pcv" role="tab">PCV（従圧式）</button>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-stage">
+              <div class="lab-canvas-wrap tall">
+                <canvas id="vent-canvas" aria-label="人工呼吸器の気道内圧・気道流量・換気量波形"></canvas>
+              </div>
+              <div class="lab-metrics">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">最高気道内圧 PIP</span>
+                  <span class="lab-metric-val is-ok" id="vent-metric-pip">16.5 cmH₂O</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">プラトー圧 Pplat</span>
+                  <span class="lab-metric-val is-info" id="vent-metric-plat">13.0 cmH₂O</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">実測換気量 VT (MV)</span>
+                  <span class="lab-metric-val" id="vent-metric-vt">480 mL</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">時定数 τ = R×C</span>
+                  <span class="lab-metric-val is-ok" id="vent-metric-tau">0.30 s</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <span class="control-label-row">病態プリセット</span>
+                <div class="chip-row">
+                  <button type="button" class="chip-btn is-active" data-vent-preset="normal">正常肺</button>
+                  <button type="button" class="chip-btn" data-vent-preset="ards">ARDS（硬い肺）</button>
+                  <button type="button" class="chip-btn" data-vent-preset="asthma">喘息（高抵抗）</button>
+                  <button type="button" class="chip-btn" data-vent-preset="copd">COPD（高C・高R）</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="vent-c">肺コンプライアンス C</label>
+                  <span class="control-value" id="vent-c-val">60 mL/cmH₂O</span>
+                </div>
+                <input type="range" id="vent-c" min="15" max="100" step="5" value="60" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="vent-r">気道抵抗 R</label>
+                  <span class="control-value" id="vent-r-val">5 cmH₂O/(L/s)</span>
+                </div>
+                <input type="range" id="vent-r" min="3" max="28" step="1" value="5" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="vent-target" id="vent-target-label">設定一回換気量 VT</label>
+                  <span class="control-value" id="vent-target-val">480 mL</span>
+                </div>
+                <input type="range" id="vent-target" min="250" max="750" step="10" value="480" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="vent-peep">PEEP（呼気終末陽圧）</label>
+                  <span class="control-value" id="vent-peep-val">5 cmH₂O</span>
+                </div>
+                <input type="range" id="vent-peep" min="0" max="16" step="1" value="5" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="vent-rr">呼吸回数 RR</label>
+                  <span class="control-value" id="vent-rr-val">14 回/分</span>
+                </div>
+                <input type="range" id="vent-rr" min="8" max="30" step="1" value="14" />
+              </div>
+
+              <div class="lab-insight" id="vent-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 06: 医用安全工学と電撃対策（JIS T 0601-1 / JIS T 1022）
+         ==================================================================== -->
+    <section class="chapter alt-band" id="safety">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <p class="chapter-kicker">CHAPTER 06 · MEDICAL ELECTRICAL SAFETY &amp; EMC</p>
+            <h2>医用安全工学と電撃対策（JIS T 0601-1）</h2>
+            <p class="chapter-summary">
+              医療機器は一般家電と異なり、意識のない患者や皮膚バリアを突破して心臓へ直接カテーテルを挿入された患者に接続されます。電撃の2大モード（マクロ／ミクロショック）、装着部等級、病院電気設備（JIS T 1022）を徹底理解しましょう。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-complete-chapter="safety" aria-pressed="false">○ 学習完了にする</button>
+        </div>
+
+        <div class="concept-grid">
+          <article class="card">
+            <span class="card-tag tag-crimson">MACRO vs MICROSHOCK</span>
+            <h3>マクロショックとミクロショックの決定的違い</h3>
+            <p>
+              <strong>マクロショック</strong>は体表面の皮膚経由で電流が流れる電撃で、電流が全身に分散するため心室細動（VF）の閾値は約 <strong>100 mA（50/60 Hz）</strong>です（最小感知 1 mA、離脱電流 10〜20 mA）。
+            </p>
+            <p>
+              一方、<strong>ミクロショック</strong>は心臓カテーテルやペースメーカリード等で心筋へ直接電流が集中する電撃であり、わずか <strong>100 μA（0.1 mA）</strong>で心室細動が誘発されます。人間が全く感じない微小漏れ電流が致死的になりうるため、安全率 10 倍を取った <strong>10 μA 以下</strong> が心臓適用機器の鉄則です。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">HOSPITAL INFRASTRUCTURE</span>
+            <h3>病院電気設備（JIS T 1022）と EMC 対策</h3>
+            <ul class="bullet-list">
+              <li><strong>医用接地（保護接地・等電位接地）：</strong>接地抵抗 <strong>0.1 Ω 以下</strong> で患者周辺機器間の電位差を 10 mV 以下に抑制。</li>
+              <li><strong>非接地配線方式：</strong>手術室・ICU で絶縁変圧器と絶縁監視装置（LIM）を用い、1線地絡時でもブレーカー遮断による生命維持装置停止を防止。</li>
+              <li><strong>3段階の非常電源：</strong>一般非常電源（40秒以内）、特別非常電源（10秒以内）、<strong>瞬時特別非常電源（0.5秒以内・UPS）</strong>。</li>
+              <li><strong>EMC（電磁両立性）：</strong>機器からの不要電磁波（EMI）を抑え、携帯電話・電気メス等に対する耐性（EMS）を確保（IEC 60601-1-2）。</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">JIS T 0601-1 装着部タイプ別 患者漏れ電流許容値（商用交流 AC）</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>装着部区分</th>
+                <th>適用部位・絶縁方式</th>
+                <th>正常状態許容値</th>
+                <th>単一故障状態許容値</th>
+                <th>代表機器</th>
+              </tr>
+            </thead>
+            <tbody id="safety-limits-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Lab 6: Electrical Safety Simulator -->
+        <div class="lab-panel" id="lab-safety">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="lab-eyebrow">INTERACTIVE LAB 06 · JIS T 0601-1 SAFETY DIAGNOSTICS</span>
+              <h3 class="lab-title">電撃リスク（マクロ／ミクロショック）＆ 保護接地診断シミュレーター</h3>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-stage">
+              <div class="lab-canvas-wrap">
+                <canvas id="safety-canvas" aria-label="医用電気機器の漏れ電流経路と生理的影響スケール"></canvas>
+              </div>
+              <div class="lab-metrics">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">患者漏れ電流</span>
+                  <span class="lab-metric-val is-ok" id="safety-metric-cur">4.8 μA</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">JIS 許容上限</span>
+                  <span class="lab-metric-val is-info" id="safety-metric-limit">≤ 10 μA</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">安全性判定</span>
+                  <span class="lab-metric-val is-ok" id="safety-metric-judge">適合</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <span class="control-label-row">装着部の分類（JIS T 0601-1）</span>
+                <div class="chip-row">
+                  <button type="button" class="chip-btn" data-safety-part="b">B形（接地系）</button>
+                  <button type="button" class="chip-btn" data-safety-part="bf">BF形（F形絶縁）</button>
+                  <button type="button" class="chip-btn is-active" data-safety-part="cf">CF形（心臓直接）</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label-row">患者への接触経路</span>
+                <div class="chip-row">
+                  <button type="button" class="chip-btn is-active" data-safety-route="micro">心臓カテーテル直接（ミクロ）</button>
+                  <button type="button" class="chip-btn" data-safety-route="macro">体表面接触（マクロ）</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="toggle-item">
+                  <span>保護接地線（医用3Pプラグ）正常接続</span>
+                  <input type="checkbox" id="safety-pe" checked />
+                </label>
+                <span class="control-hint">チェックを外すと「保護接地線断線（単一故障）」をシミュレートします。</span>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="safety-skin">皮膚接触抵抗（マクロ時）</label>
+                  <span class="control-value" id="safety-skin-val">0.5 kΩ (心臓直接)</span>
+                </div>
+                <input type="range" id="safety-skin" min="1.0" max="15.0" step="0.5" value="5.0" />
+                <span class="control-hint">乾燥皮膚は約 10 kΩ 以上ですが、発汗・消毒液で濡れると約 1 kΩ 以下まで急低下します。</span>
+              </div>
+
+              <div class="lab-insight" id="safety-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 07: バイオマテリアル・循環力学・次世代医用工学
+         ==================================================================== -->
+    <section class="chapter" id="biomaterials">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <p class="chapter-kicker">CHAPTER 07 · BIOMATERIALS, BIOMECHANICS &amp; NEXT-GEN MEDTECH</p>
+            <h2>生体材料・循環流体力学・次世代医用工学</h2>
+            <p class="chapter-summary">
+              体内に長期留置される人工関節やステントの材料科学（バイオマテリアル）、血管内の流体力学（ハーゲン・ポアズイユの法則とラプラスの法則）、そして医療AI（SaMD）や手術支援ロボットまで、医用工学のフロンティアを俯瞰します。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-complete-chapter="biomaterials" aria-pressed="false">○ 学習完了にする</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>材料分類</th>
+                <th>代表的な生体材料</th>
+                <th>生体応答・機能メカニズム</th>
+                <th>主な臨床応用</th>
+              </tr>
+            </thead>
+            <tbody id="biomaterials-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="concept-grid">
+          <article class="card">
+            <span class="card-tag tag-crimson">HEMODYNAMICS</span>
+            <h3>ハーゲン・ポアズイユの法則とラプラスの法則</h3>
+            <p>
+              血液を粘性流体としてモデル化すると、円管内の層流血流量 Q は血管半径 r の<strong>4乗</strong>に比例します。わずかな動脈硬化性プラークや血管攣縮でも循環抵抗が劇的に増大します。
+            </p>
+            <div class="formula-box">
+              Q = (π ΔP r⁴) / (8 η L)　｜　T = P r / h（ラプラスの法則）
+              <span class="formula-caption">r が 1/2 になると流量 Q は 1/16（抵抗16倍）。また動脈瘤で半径 r が広がり壁厚 h が薄くなると壁張力 T が急増し破裂リスクが高まります。</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-cobalt">FUTURE MEDTECH</span>
+            <h3>医療AI（SaMD）・手術支援ロボット・デジタルツイン</h3>
+            <ul class="bullet-list">
+              <li><strong>SaMD（プログラム医療機器）：</strong>CT/内視鏡画像から病変を検出支援する CADe/CADx、高血圧・禁煙等の治療用アプリなどソフトウェア単体で薬事承認を取得。</li>
+              <li><strong>手術支援ロボット（da Vinci 等）：</strong>マスタ・スレーブ制御により術者の手ぶれをフィルタリングし、多自由度鉗子と高精細3D内視鏡で低侵襲手術を実現。</li>
+              <li><strong>ウェアラブル・生体デジタルツイン：</strong>連続血糖測定（CGM）やスマートウォッチECG、患者固有の血流CFDシミュレーションによる個別化医療へ進展。</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Lab 7: Hemodynamics & Stenosis Simulator -->
+        <div class="lab-panel" id="lab-hemo">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="lab-eyebrow">INTERACTIVE LAB 07 · HAGEN-POISEUILLE HEMODYNAMICS</span>
+              <h3 class="lab-title">血管狭窄＆ハーゲン・ポアズイユ循環流体力学シミュレーター</h3>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-stage">
+              <div class="lab-canvas-wrap">
+                <canvas id="hemo-canvas" aria-label="血管狭窄と赤血球の層流・乱流シミュレーション"></canvas>
+              </div>
+              <div class="lab-metrics">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">相対血流量 Q/Q₀</span>
+                  <span class="lab-metric-val is-ok" id="hemo-metric-flow">100.0 %</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">血管抵抗倍率 R/R₀</span>
+                  <span class="lab-metric-val" id="hemo-metric-res">1.0 ×</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">狭窄部レイノルズ数</span>
+                  <span class="lab-metric-val is-info" id="hemo-metric-re">Re ≈ 550</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="hemo-stenosis">動脈狭窄率（半径減少）</label>
+                  <span class="control-value" id="hemo-stenosis-val">0 %（半径比 100%）</span>
+                </div>
+                <input type="range" id="hemo-stenosis" min="0" max="70" step="5" value="20" />
+                <span class="control-hint">50% まで動かすと r⁴ 則により「抵抗 16 倍・流量 6.25%」になることを数値と粒子速度で体感できます。</span>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="hemo-visc">血液粘性係数 η（ヘマトクリット）</label>
+                  <span class="control-value" id="hemo-visc-val">3.5 mPa·s</span>
+                </div>
+                <input type="range" id="hemo-visc" min="2.0" max="6.5" step="0.1" value="3.5" />
+                <span class="control-hint">正常全血粘度は約 3〜4 mPa·s（水の約3〜4倍）。多血症や脱水では粘性上昇により抵抗が増加。</span>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="hemo-dp">駆動圧差 ΔP</label>
+                  <span class="control-value" id="hemo-dp-val">60 mmHg</span>
+                </div>
+                <input type="range" id="hemo-dp" min="20" max="120" step="5" value="60" />
+              </div>
+
+              <div class="lab-insight" id="hemo-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 08: 確認クイズ（ME検定対応）＆ 医用工学用語辞書
+         ==================================================================== -->
+    <section class="chapter alt-band" id="practice">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <p class="chapter-kicker">CHAPTER 08 · EXAM QUIZ &amp; GLOSSARY</p>
+            <h2>確認クイズ（ME検定・臨床工学技士対応）＆ 用語辞書</h2>
+            <p class="chapter-summary">
+              第2種ME技術実力検定試験・臨床工学技士国家試験の頻出テーマから厳選した16問の演習クイズと、いつでも検索できる42語の医用工学用語辞書です。
+            </p>
+          </div>
+          <button type="button" class="complete-toggle" data-complete-chapter="practice" aria-pressed="false">○ 学習完了にする</button>
+        </div>
+
+        <div class="practice-split">
+          <!-- Quiz Card -->
+          <div class="quiz-box" aria-label="医用工学4択確認クイズ">
+            <div class="quiz-toolbar">
+              <div class="chip-row" id="quiz-category-chips" aria-label="クイズ分野絞り込み"></div>
+              <span class="quiz-score-pill" id="quiz-score-pill">正答 0 / 0 問（全16問）</span>
+            </div>
+
+            <div class="quiz-question-meta">
+              <span class="badge-inline" id="quiz-meta-cat">基礎・生体電気</span>
+              <span class="mono" id="quiz-meta-num">問題 1 / 16</span>
+            </div>
+            <h3 class="quiz-question-text" id="quiz-question-text"></h3>
+
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-explanation" id="quiz-explanation" hidden></div>
+
+            <div class="quiz-footer">
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="quiz-prev-btn">← 前の問題</button>
+                <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn">次の問題 →</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset-btn">解答をリセット</button>
+            </div>
+          </div>
+
+          <!-- Glossary Card -->
+          <div class="glossary-box" id="glossary-anchor" aria-label="医用工学用語辞書">
+            <div class="glossary-controls">
+              <div>
+                <h3 style="margin:0 0 3px;font-size:1.12rem;">医用工学リファレンス用語辞書</h3>
+                <span style="font-size:0.8rem;color:var(--ink-muted);" id="glossary-count">42 / 42 語表示</span>
+              </div>
+              <input
+                type="search"
+                class="search-input"
+                id="glossary-search"
+                placeholder="用語・英名・数式で絞り込み（例：CMRR、HU、CF形、PEEP…）"
+                aria-label="用語辞書を検索"
+              />
+            </div>
+            <div class="chip-row" id="glossary-cat-chips" style="margin-bottom:16px;"></div>
+            <div class="glossary-grid" id="glossary-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact PR Strip before Footer
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-main">
+            <img src="./assets/hisator-logo.png" width="44" height="44" alt="HisatorNotebook アイコン" decoding="async" />
+            <div>
+              <div class="sponsor-compact-title">
+                <span>HisatorNotebook — マップもノートもPDFも動画も 1 つに</span>
+                <span class="sponsor-pr-badge">PR · 広告</span>
+              </div>
+              <p class="sponsor-compact-text">
+                医用工学の講義PDF書き込み・マインドマップ整理・4画面分割・3大AI試験対策を Windows / Android で快適に。思考と学習を加速するオールインワン・ノートアプリ。
+              </p>
+            </div>
+          </div>
+          <a
+            class="btn btn-secondary btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com へ ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ====================================================================
+       SITE FOOTER WITH VISITOR COUNTER PANEL
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">医用工学アトラス</span>
+              <span class="brand-sub">Biomedical Engineering Atlas</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            生体電気現象・生体信号計測・医用センサ・CT/MRI/超音波画像工学・人工呼吸器や血液透析などの治療機器・医用安全規格（JIS T 0601-1）・生体材料と循環流体力学までを動くシミュレーターと丁寧な解説でまとめた無料学習Webサイトです。
+          </p>
+        </div>
+
+        <!-- Visitor Counter Panel -->
+        <div class="visitor-counter-panel" aria-label="来客数カウンター">
+          <div class="vc-box">
+            <span class="vc-box-label">
+              <span class="vc-live-dot" id="vc-status-dot" aria-hidden="true"></span>
+              累計来客数
+            </span>
+            <span class="vc-box-num mono" id="footer-visitor-count">---</span>
+            <span class="vc-box-sub" id="vc-status-note">リアルタイム集計中</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">本日の来客数 (JST)</span>
+            <span class="vc-box-num mono" id="today-visitor-count">---</span>
+            <span class="vc-box-sub">日本時間 0時リセット</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">あなたの訪問回数</span>
+            <span class="vc-box-num mono" id="personal-visit-count">1</span>
+            <span class="vc-box-sub">このブラウザでの記録</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 医用工学アトラス (Biomedical Engineering Atlas). All rights reserved.</span>
+        <div class="footer-links">
+          <a
+            class="footer-ad-link"
+            id="footer-ad-link"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            <img src="./assets/hisator-logo.png" width="18" height="18" alt="" decoding="async" />
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem;padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/biomedical-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       GLOBAL SEARCH MODAL
+       ==================================================================== -->
+  <div class="modal-backdrop" id="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-label" hidden>
+    <div class="search-modal">
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label class="sr-only" for="global-search-input" id="search-modal-label">サイト内を検索</label>
+        <input
+          type="text"
+          id="global-search-input"
+          placeholder="章・シミュレーター・用語を検索（例：活動電位、CMRR、CT値、ミクロショック、PEEP…）"
+          autocomplete="off"
+        />
+        <button type="button" class="icon-btn" id="close-search-btn" style="height:28px;padding:0 8px;font-size:0.74rem;">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-top" id="back-to-top-btn" aria-label="ページの先頭へ戻る">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="./data.js"></script>
+  <script src="./visuals.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
