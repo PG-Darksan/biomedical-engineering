@@ -759,7 +759,7 @@
           insightEl.innerHTML = `<strong>酸素飽和度低下（SpO₂ ${spo2}% / R = ${R.toFixed(2)}）：</strong>660 nm の吸光度上昇により赤色 PPG の AC/DC 比が大きくなっている。臨床では酸素投与や換気評価を検討する領域。`;
         } else {
           insightEl.className = "lab-insight status-ok";
-          insightEl.innerHTML = `<strong>正常範囲（SpO₂ ${spo2}% / R = ${R.toFixed(2)}）：</strong>酸化ヘモグロビン（HbO₂）が支配的で 660 nm 吸収が小さく、940 nm 近赤外吸収が相対的に大きいため、R は約 0.4〜0.6 の低い値を示する。`;
+          insightEl.innerHTML = `<strong>正常範囲（SpO₂ ${spo2}% / R = ${R.toFixed(2)}）：</strong>酸化ヘモグロビン（HbO₂）が支配的で 660 nm 吸収が小さく、940 nm 近赤外吸収が相対的に大きいため、R は約 0.4〜0.6 の低い値を示す。`;
         }
       }
     }
@@ -1691,7 +1691,7 @@
           insightEl.innerHTML = `<strong>Auto-PEEP（呼気不完全）リスク：</strong>時定数 τ = R×C = ${tau.toFixed(2)} 秒 に対し呼気時間 Te = ${Te.toFixed(2)} 秒（3τ = ${(3 * tau).toFixed(2)} 秒未満）のため、呼気流量がゼロに戻る前に次の吸気が始まる。`;
         } else {
           insightEl.className = "lab-insight status-ok";
-          insightEl.innerHTML = `<strong>安定換気（${ventMode.toUpperCase()} / ΔP = ${(plat - PEEP).toFixed(1)} cmH₂O）：</strong>${ventMode === "vcv" ? "吸気終末ポーズの段差（PIP − Pplat = " + (pip - plat).toFixed(1) + " cmH₂O）が気道抵抗成分 R・V̇ を示する。" : "PCVでは気道内圧が矩形波となり、吸気流量が時定数 τ に従って指数減衰する。"}`;
+          insightEl.innerHTML = `<strong>安定換気（${ventMode.toUpperCase()} / ΔP = ${(plat - PEEP).toFixed(1)} cmH₂O）：</strong>${ventMode === "vcv" ? "吸気終末ポーズの段差（PIP − Pplat = " + (pip - plat).toFixed(1) + " cmH₂O）が気道抵抗成分 R・V̇ を示す。" : "PCVでは気道内圧が矩形波となり、吸気流量が時定数 τ に従って指数減衰する。"}`;
         }
       }
     }
