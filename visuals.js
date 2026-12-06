@@ -325,16 +325,16 @@
       if (insightEl) {
         if (block >= 80) {
           insightEl.className = "lab-insight status-warn";
-          insightEl.innerHTML = `<strong>局所麻酔・TTXモデル：</strong>Na⁺チャネル遮断率が ${block.toFixed(0)}% に達したため急速脱分極が起こらず、興奮伝導が遮断されています。リドカイン等の局所麻酔薬と同じ機序です。`;
+          insightEl.innerHTML = `<strong>局所麻酔・TTXモデル：</strong>Na⁺チャネル遮断率が ${block.toFixed(0)}% に達したため急速脱分極が起こらず、興奮伝導が遮断されている。リドカイン等の局所麻酔薬と同じ機序。`;
         } else if (ko >= 6.5) {
           insightEl.className = "lab-insight status-danger";
-          insightEl.innerHTML = `<strong>高カリウム血症の影響（[K⁺]o = ${ko.toFixed(1)} mM）：</strong>ネルンスト電位が浅くなり静止膜電位が ${vRest.toFixed(1)} mV へ脱分極。Na⁺チャネルの不活性化が進み、臨床では致死的不整脈のリスクが高まります。`;
+          insightEl.innerHTML = `<strong>高カリウム血症の影響（[K⁺]o = ${ko.toFixed(1)} mM）：</strong>ネルンスト電位が浅くなり静止膜電位が ${vRest.toFixed(1)} mV へ脱分極。Na⁺チャネルの不活性化が進み、臨床では致死的不整脈のリスクが高まる。`;
         } else if (fired) {
           insightEl.className = "lab-insight status-ok";
-          insightEl.innerHTML = `<strong>全か無かの法則（発火）：</strong>刺激が閾値を超え、電位依存性 Na⁺ コンダクタンス（gNa）が急増してピーク ${vPeak.toFixed(1)} mV までオーバーシュートした後、遅延整流 K⁺ 流出（gK）により再分極・過分極します。`;
+          insightEl.innerHTML = `<strong>全か無かの法則（発火）：</strong>刺激が閾値を超え、電位依存性 Na⁺ コンダクタンス（gNa）が急増してピーク ${vPeak.toFixed(1)} mV までオーバーシュートした後、遅延整流 K⁺ 流出（gK）により再分極・過分極する。`;
         } else {
           insightEl.className = "lab-insight";
-          insightEl.innerHTML = `<strong>閾値下（Subthreshold）応答：</strong>刺激電流（${stim.toFixed(1)} μA/cm²）が閾値に届かず局所的な電位変化にとどまっています。刺激強度を約 9 μA/cm² 以上へ上げて活動電位の発火を確認してください。`;
+          insightEl.innerHTML = `<strong>閾値下（Subthreshold）応答：</strong>刺激電流（${stim.toFixed(1)} μA/cm²）が閾値に届かず局所的な電位変化にとどまっている。刺激強度を約 9 μA/cm² 以上へ上げて活動電位の発火を確認。`;
         }
       }
 
@@ -520,10 +520,10 @@
       if (insightEl) {
         if (snrDb > 16) {
           insightEl.className = "lab-insight status-ok";
-          insightEl.innerHTML = `<strong>クリーンな心電図（${r.label}）：</strong>高CMRRと適切な帯域制限（HPF 0.5 Hz / LPF 35 Hz / ノッチ 50 Hz）により、P-QRS-T 波形が診断可能な品質で抽出されています。`;
+          insightEl.innerHTML = `<strong>クリーンな心電図（${r.label}）：</strong>高CMRRと適切な帯域制限（HPF 0.5 Hz / LPF 35 Hz / ノッチ 50 Hz）により、P-QRS-T 波形が診断可能な品質で抽出されている。`;
         } else {
           insightEl.className = "lab-insight status-warn";
-          insightEl.innerHTML = `<strong>雑音混入中（SNR ${snrDb.toFixed(1)} dB）：</strong>点線がフィルタ前の原信号、緑実線がフィルタ後です。対応するフィルタを ON にするか CMRR を高めると波形が鮮明になります。`;
+          insightEl.innerHTML = `<strong>雑音混入中（SNR ${snrDb.toFixed(1)} dB）：</strong>点線がフィルタ前の原信号、緑実線がフィルタ後。対応するフィルタを ON にするか CMRR を高めると波形が鮮明になる。`;
         }
       }
     }
@@ -753,13 +753,13 @@
       if (insightEl) {
         if (spo2 < 90) {
           insightEl.className = "lab-insight status-danger";
-          insightEl.innerHTML = `<strong>低酸素血症領域（SpO₂ ${spo2}% / R = ${R.toFixed(2)}）：</strong>還元ヘモグロビン（Hb）比率が上昇し、660 nm 赤色光の脈動吸収が大幅に増大するため、モジュレーション比 R が 1.0 付近へ跳ね上がります。`;
+          insightEl.innerHTML = `<strong>低酸素血症領域（SpO₂ ${spo2}% / R = ${R.toFixed(2)}）：</strong>還元ヘモグロビン（Hb）比率が上昇し、660 nm 赤色光の脈動吸収が大幅に増大するため、モジュレーション比 R が 1.0 付近へ跳ね上がる。`;
         } else if (spo2 < 96) {
           insightEl.className = "lab-insight status-warn";
-          insightEl.innerHTML = `<strong>酸素飽和度低下（SpO₂ ${spo2}% / R = ${R.toFixed(2)}）：</strong>660 nm の吸光度上昇により赤色 PPG の AC/DC 比が大きくなっています。臨床では酸素投与や換気評価を検討する領域です。`;
+          insightEl.innerHTML = `<strong>酸素飽和度低下（SpO₂ ${spo2}% / R = ${R.toFixed(2)}）：</strong>660 nm の吸光度上昇により赤色 PPG の AC/DC 比が大きくなっている。臨床では酸素投与や換気評価を検討する領域。`;
         } else {
           insightEl.className = "lab-insight status-ok";
-          insightEl.innerHTML = `<strong>正常範囲（SpO₂ ${spo2}% / R = ${R.toFixed(2)}）：</strong>酸化ヘモグロビン（HbO₂）が支配的で 660 nm 吸収が小さく、940 nm 近赤外吸収が相対的に大きいため、R は約 0.4〜0.6 の低い値を示します。`;
+          insightEl.innerHTML = `<strong>正常範囲（SpO₂ ${spo2}% / R = ${R.toFixed(2)}）：</strong>酸化ヘモグロビン（HbO₂）が支配的で 660 nm 吸収が小さく、940 nm 近赤外吸収が相対的に大きいため、R は約 0.4〜0.6 の低い値を示する。`;
         }
       }
     }
@@ -1301,13 +1301,13 @@
         if (insightEl) {
           if (wl < -250) {
             insightEl.className = "lab-insight status-ok";
-            insightEl.innerHTML = "<strong>肺野条件：</strong>WL を負の領域（−600 HU付近）に置くことで、含気肺の微細な血管や右肺のすりガラス影（GGO結節）が鮮明に描出されます。";
+            insightEl.innerHTML = "<strong>肺野条件：</strong>WL を負の領域（−600 HU付近）に置くことで、含気肺の微細な血管や右肺のすりガラス影（GGO結節）が鮮明に描出される。";
           } else if (wl > 250) {
             insightEl.className = "lab-insight status-ok";
-            insightEl.innerHTML = "<strong>骨条件：</strong>高い WL と広い WW により、椎体・肋骨の皮質骨と海綿骨の構造が白飛びせずに観察できます。";
+            insightEl.innerHTML = "<strong>骨条件：</strong>高い WL と広い WW により、椎体・肋骨の皮質骨と海綿骨の構造が白飛びせずに観察できる。";
           } else {
             insightEl.className = "lab-insight";
-            insightEl.innerHTML = "<strong>縦隔・軟部条件：</strong>WW を狭く（350 HU前後）絞ることで、心臓・筋組織（+50 HU）と皮下脂肪（−95 HU）・造影大動脈（+245 HU）のコントラストが際立ちます。画像上にカーソルを置くと任意点の HU 値を計測できます。";
+            insightEl.innerHTML = "<strong>縦隔・軟部条件：</strong>WW を狭く（350 HU前後）絞ることで、心臓・筋組織（+50 HU）と皮下脂肪（−95 HU）・造影大動脈（+245 HU）のコントラストが際立つ。画像上にカーソルを置くと任意点の HU 値を計測できる。";
           }
         }
       } else {
@@ -1457,13 +1457,13 @@
         if (insightEl) {
           if (weightLabel.includes("T1")) {
             insightEl.className = "lab-insight status-ok";
-            insightEl.innerHTML = "<strong>T1強調画像（短TR・短TE）：</strong>T1が短い脂肪・白質が高信号（白）、T1が長い脳脊髄液（CSF）や浮腫病変が低信号（黒）となり、解剖構造の把握に優れます。";
+            insightEl.innerHTML = "<strong>T1強調画像（短TR・短TE）：</strong>T1が短い脂肪・白質が高信号（白）、T1が長い脳脊髄液（CSF）や浮腫病変が低信号（黒）となり、解剖構造の把握に優れる。";
           } else if (weightLabel.includes("T2")) {
             insightEl.className = "lab-insight status-ok";
-            insightEl.innerHTML = "<strong>T2強調画像（長TR・長TE）：</strong>水分を多く含み T2 減衰が遅い脳脊髄液（CSF）や左半球の浮腫性病変が高信号（白）として極めて明瞭に浮かび上がります。";
+            insightEl.innerHTML = "<strong>T2強調画像（長TR・長TE）：</strong>水分を多く含み T2 減衰が遅い脳脊髄液（CSF）や左半球の浮腫性病変が高信号（白）として極めて明瞭に浮かび上がる。";
           } else {
             insightEl.className = "lab-insight";
-            insightEl.innerHTML = "<strong>プロトン密度強調 / 中間設定：</strong>TR を長く TE を短くすると、T1・T2 の影響が抑えられ組織内の水素原子核密度（PD）を反映した画像になります。";
+            insightEl.innerHTML = "<strong>プロトン密度強調 / 中間設定：</strong>TR を長く TE を短くすると、T1・T2 の影響が抑えられ組織内の水素原子核密度（PD）を反映した画像になる。";
           }
         }
       }
@@ -1685,13 +1685,13 @@
       if (insightEl) {
         if (baroRisk) {
           insightEl.className = "lab-insight status-danger";
-          insightEl.innerHTML = `<strong>圧外傷アラート（PIP ${pip.toFixed(1)} / Pplat ${plat.toFixed(1)} cmH₂O）：</strong>肺保護換気の目安（Pplat ≤ 30 cmH₂O）を超過しています。一回換気量 VT の減量や PCV への切替を検討します。`;
+          insightEl.innerHTML = `<strong>圧外傷アラート（PIP ${pip.toFixed(1)} / Pplat ${plat.toFixed(1)} cmH₂O）：</strong>肺保護換気の目安（Pplat ≤ 30 cmH₂O）を超過している。一回換気量 VT の減量や PCV への切替を検討する。`;
         } else if (autoPeepRisk) {
           insightEl.className = "lab-insight status-warn";
-          insightEl.innerHTML = `<strong>Auto-PEEP（呼気不完全）リスク：</strong>時定数 τ = R×C = ${tau.toFixed(2)} 秒 に対し呼気時間 Te = ${Te.toFixed(2)} 秒（3τ = ${(3 * tau).toFixed(2)} 秒未満）のため、呼気流量がゼロに戻る前に次の吸気が始まります。`;
+          insightEl.innerHTML = `<strong>Auto-PEEP（呼気不完全）リスク：</strong>時定数 τ = R×C = ${tau.toFixed(2)} 秒 に対し呼気時間 Te = ${Te.toFixed(2)} 秒（3τ = ${(3 * tau).toFixed(2)} 秒未満）のため、呼気流量がゼロに戻る前に次の吸気が始まる。`;
         } else {
           insightEl.className = "lab-insight status-ok";
-          insightEl.innerHTML = `<strong>安定換気（${ventMode.toUpperCase()} / ΔP = ${(plat - PEEP).toFixed(1)} cmH₂O）：</strong>${ventMode === "vcv" ? "吸気終末ポーズの段差（PIP − Pplat = " + (pip - plat).toFixed(1) + " cmH₂O）が気道抵抗成分 R・V̇ を示します。" : "PCVでは気道内圧が矩形波となり、吸気流量が時定数 τ に従って指数減衰します。"}`;
+          insightEl.innerHTML = `<strong>安定換気（${ventMode.toUpperCase()} / ΔP = ${(plat - PEEP).toFixed(1)} cmH₂O）：</strong>${ventMode === "vcv" ? "吸気終末ポーズの段差（PIP − Pplat = " + (pip - plat).toFixed(1) + " cmH₂O）が気道抵抗成分 R・V̇ を示する。" : "PCVでは気道内圧が矩形波となり、吸気流量が時定数 τ に従って指数減衰する。"}`;
         }
       }
     }
@@ -1907,13 +1907,13 @@
       if (insightEl) {
         if (s.isDanger) {
           insightEl.className = "lab-insight status-danger";
-          insightEl.innerHTML = `<strong>電撃危険（${s.patientUa.toFixed(1)} μA）：</strong>${route === "micro" ? "心臓直接経路ではわずか 100 μA でミクロショック心室細動が起こります！保護接地の維持と CF形装着部の使用が絶対条件です。" : "保護接地線断線により漏れ電流が患者へ迂回し、安全基準を超過しています。"}`;
+          insightEl.innerHTML = `<strong>電撃危険（${s.patientUa.toFixed(1)} μA）：</strong>${route === "micro" ? "心臓直接経路ではわずか 100 μA でミクロショック心室細動が起こる！保護接地の維持と CF形装着部の使用が絶対条件。" : "保護接地線断線により漏れ電流が患者へ迂回し、安全基準を超過している。"}`;
         } else if (s.isWarn) {
           insightEl.className = "lab-insight status-warn";
-          insightEl.innerHTML = `<strong>警戒状態（${s.patientUa.toFixed(1)} μA）：</strong>${route === "micro" && partType !== "cf" ? "心臓への直接適用には B/BF形ではなく必ず CF形装着部（正常時 10 μA 以下）を使用してください。" : "保護接地が断線した単一故障状態です。CF形フローティング絶縁で致命流は抑えていますが直ちに点検が必要です。"}`;
+          insightEl.innerHTML = `<strong>警戒状態（${s.patientUa.toFixed(1)} μA）：</strong>${route === "micro" && partType !== "cf" ? "心臓への直接適用には B/BF形ではなく必ず CF形装着部（正常時 10 μA 以下）を使用。" : "保護接地が断線した単一故障状態。CF形フローティング絶縁で致命流は抑えているが直ちに点検が必要。"}`;
         } else {
           insightEl.className = "lab-insight status-ok";
-          insightEl.innerHTML = `<strong>安全適合（${partType.toUpperCase()}形・正常接地）：</strong>漏れ電流の大部分は低抵抗（≤ 0.1 Ω）の保護接地線へ逃げ、フローティング絶縁により患者漏れ電流は ${s.patientUa.toFixed(1)} μA に抑えられています。`;
+          insightEl.innerHTML = `<strong>安全適合（${partType.toUpperCase()}形・正常接地）：</strong>漏れ電流の大部分は低抵抗（≤ 0.1 Ω）の保護接地線へ逃げ、フローティング絶縁により患者漏れ電流は ${s.patientUa.toFixed(1)} μA に抑えられている。`;
         }
       }
     }
@@ -2188,13 +2188,13 @@
       if (insightEl) {
         if (p.stenosisPct >= 50) {
           insightEl.className = "lab-insight status-danger";
-          insightEl.innerHTML = `<strong>半径の4乗則（r⁴）の脅威：</strong>内径が ${p.stenosisPct}% 狭窄すると流体抵抗は <strong>${p.relRes.toFixed(1)} 倍</strong> に跳ね上がり、血流量は <strong>${(p.relFlow * 100).toFixed(1)}%</strong> へ激減します。狭窄部後流ではレイノルズ数（Re ≈ ${Math.round(p.reynolds)}）が上昇し乱流・血管雑音が生じやすくなります。`;
+          insightEl.innerHTML = `<strong>半径の4乗則（r⁴）の脅威：</strong>内径が ${p.stenosisPct}% 狭窄すると流体抵抗は <strong>${p.relRes.toFixed(1)} 倍</strong> に跳ね上がり、血流量は <strong>${(p.relFlow * 100).toFixed(1)}%</strong> へ激減する。狭窄部後流ではレイノルズ数（Re ≈ ${Math.round(p.reynolds)}）が上昇し乱流・血管雑音が生じやすくなる。`;
         } else if (p.stenosisPct >= 25) {
           insightEl.className = "lab-insight status-warn";
-          insightEl.innerHTML = `<strong>中等度狭窄（${p.stenosisPct}%）：</strong>見た目の狭窄以上に抵抗が ${p.relRes.toFixed(1)} 倍へ増加し、流量が ${(p.relFlow * 100).toFixed(1)}% に落ち込んでいます。`;
+          insightEl.innerHTML = `<strong>中等度狭窄（${p.stenosisPct}%）：</strong>見た目の狭窄以上に抵抗が ${p.relRes.toFixed(1)} 倍へ増加し、流量が ${(p.relFlow * 100).toFixed(1)}% に落ち込んでいる。`;
         } else {
           insightEl.className = "lab-insight status-ok";
-          insightEl.innerHTML = `<strong>正常層流（放物線流速プロファイル）：</strong>血管壁付近では粘性により流速ゼロ、中心軸で最大流速となる放物線分布（ハーゲン・ポアズイユ流）を形成しています。`;
+          insightEl.innerHTML = `<strong>正常層流（放物線流速プロファイル）：</strong>血管壁付近では粘性により流速ゼロ、中心軸で最大流速となる放物線分布（ハーゲン・ポアズイユ流）を形成している。`;
         }
       }
     }
